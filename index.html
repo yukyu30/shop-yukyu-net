@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>悠久のショップ | shop.yukyu.net</title>
+  <meta name="description" content="カオスなショップを目指してます！！グッズでは癖のあるデザイン、ダウンロードアイテムは素材を売ってます">
+  <meta property="og:title" content="悠久のショップ | shop.yukyu.net">
+  <meta property="og:description" content="カオスなショップを目指してます！！グッズでは癖のあるデザイン、ダウンロードアイテムは素材を売ってます">
+  <meta property="og:image" content="https://dzdih2euft5nz.cloudfront.net/users/avatars/176935.jpg?1668937788">
+  <meta property="og:url" content="https://shop.yukyu.net/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="悠久のショップ">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="https://dzdih2euft5nz.cloudfront.net/users/avatars/176935.jpg?1668937788" type="image/jpeg">
+  <style>
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg-primary: #0d0f14;
+      --bg-secondary: #161a23;
+      --bg-card: #1c2030;
+      --bg-card-hover: #232840;
+      --text-primary: #e8eaf0;
+      --text-secondary: #9ca3b8;
+      --text-muted: #6b7394;
+      --accent: #6c5ce7;
+      --accent-hover: #7e70f0;
+      --sale-red: #ff4757;
+      --sale-red-glow: rgba(255, 71, 87, 0.3);
+      --border: #2a2f42;
+      --shadow: rgba(0, 0, 0, 0.4);
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* Header */
+    .header {
+      background: var(--bg-secondary);
+      border-bottom: 1px solid var(--border);
+      padding: 32px 24px;
+    }
+
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .avatar {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      border: 3px solid var(--accent);
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    .header-text h1 {
+      font-size: 1.6rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+
+    .header-text h1 .shop-suffix {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .header-text p {
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+      margin-top: 4px;
+    }
+
+    /* Main */
+    .main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 32px 24px 64px;
+    }
+
+    /* Loading */
+    .loading {
+      text-align: center;
+      padding: 80px 24px;
+      color: var(--text-muted);
+      font-size: 1rem;
+    }
+
+    .loading-spinner {
+      display: inline-block;
+      width: 32px;
+      height: 32px;
+      border: 3px solid var(--border);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      margin-bottom: 16px;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Error */
+    .error {
+      text-align: center;
+      padding: 80px 24px;
+      color: var(--sale-red);
+    }
+
+    .error-retry {
+      display: inline-block;
+      margin-top: 16px;
+      padding: 10px 24px;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .error-retry:hover {
+      background: var(--accent-hover);
+    }
+
+    /* Category Section */
+    .category-section {
+      margin-bottom: 48px;
+    }
+
+    .category-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--accent);
+      display: inline-block;
+    }
+
+    /* Product Grid */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 24px;
+    }
+
+    /* Product Card */
+    .product-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .product-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 32px var(--shadow);
+      border-color: var(--accent);
+    }
+
+    .product-image-wrapper {
+      position: relative;
+      aspect-ratio: 1;
+      background: #f5f5f5;
+      overflow: hidden;
+    }
+
+    .product-image-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+    }
+
+    .product-card:hover .product-image-wrapper img {
+      transform: scale(1.05);
+    }
+
+    .sale-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: var(--sale-red);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 4px;
+      letter-spacing: 0.04em;
+      box-shadow: 0 2px 8px var(--sale-red-glow);
+    }
+
+    .product-info {
+      padding: 16px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .product-title {
+      font-size: 0.92rem;
+      font-weight: 600;
+      line-height: 1.4;
+      margin-bottom: 10px;
+      flex: 1;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .product-price {
+      margin-bottom: 14px;
+    }
+
+    .price-original {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      text-decoration: line-through;
+    }
+
+    .price-current {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .price-current.on-sale {
+      color: var(--sale-red);
+    }
+
+    .buy-button {
+      display: block;
+      width: 100%;
+      background: var(--accent);
+      color: #fff;
+      text-align: center;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: background 0.2s ease;
+      letter-spacing: 0.02em;
+    }
+
+    .buy-button:hover {
+      background: var(--accent-hover);
+    }
+
+    /* Footer */
+    .footer {
+      background: var(--bg-secondary);
+      border-top: 1px solid var(--border);
+      text-align: center;
+      padding: 32px 24px;
+    }
+
+    .footer-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: opacity 0.2s;
+    }
+
+    .footer-link:hover {
+      opacity: 0.8;
+    }
+
+    .footer-link svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .footer-copy {
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      margin-top: 12px;
+    }
+
+    /* Responsive */
+    @media (max-width: 640px) {
+      .header {
+        padding: 24px 16px;
+      }
+
+      .header-inner {
+        gap: 14px;
+      }
+
+      .avatar {
+        width: 56px;
+        height: 56px;
+      }
+
+      .header-text h1 {
+        font-size: 1.25rem;
+      }
+
+      .main {
+        padding: 24px 16px 48px;
+      }
+
+      .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+      }
+
+      .product-info {
+        padding: 12px;
+      }
+
+      .product-title {
+        font-size: 0.82rem;
+      }
+
+      .price-current {
+        font-size: 0.98rem;
+      }
+
+      .buy-button {
+        padding: 8px 12px;
+        font-size: 0.8rem;
+      }
+    }
+
+    @media (max-width: 360px) {
+      .product-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-inner">
+      <a href="https://suzuri.jp/yukyu30" target="_blank" rel="noopener noreferrer">
+        <img
+          class="avatar"
+          src="https://dzdih2euft5nz.cloudfront.net/users/avatars/176935.jpg?1668937788"
+          alt="悠久のアバター"
+          width="72"
+          height="72"
+          loading="eager"
+        >
+      </a>
+      <div class="header-text">
+        <h1>悠久<span class="shop-suffix">のショップ</span></h1>
+        <p>カオスなショップを目指してます!! グッズでは癖のあるデザイン、ダウンロードアイテムは素材を売ってます</p>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main" id="main">
+    <div class="loading" id="loading">
+      <div class="loading-spinner"></div>
+      <p>商品を読み込み中...</p>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <a class="footer-link" href="https://suzuri.jp/yukyu30" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+        <polyline points="15 3 21 3 21 9"/>
+        <line x1="10" y1="14" x2="21" y2="3"/>
+      </svg>
+      SUZURIショップページを見る
+    </a>
+    <p class="footer-copy">&copy; 2025 悠久 (yukyu30) &mdash; Powered by SUZURI</p>
+  </footer>
+
+  <script>
+    function formatPrice(price) {
+      return "¥" + price.toLocaleString("ja-JP");
+    }
+
+    function isOnSale(product) {
+      return product.discountedPriceWithTax < product.priceWithTax;
+    }
+
+    function createProductCard(product) {
+      const onSale = isOnSale(product);
+      const priceHtml = onSale
+        ? `<span class="price-original">${formatPrice(product.priceWithTax)}</span><br>
+           <span class="price-current on-sale">${formatPrice(product.discountedPriceWithTax)}</span>`
+        : `<span class="price-current">${formatPrice(product.priceWithTax)}</span>`;
+
+      const saleBadge = onSale
+        ? '<span class="sale-badge">SALE</span>'
+        : "";
+
+      return `
+        <article class="product-card">
+          <div class="product-image-wrapper">
+            <img
+              src="${product.sampleImageUrl}"
+              alt="${product.title}"
+              width="500"
+              height="500"
+              loading="lazy"
+            >
+            ${saleBadge}
+          </div>
+          <div class="product-info">
+            <h3 class="product-title">${product.title}</h3>
+            <div class="product-price">${priceHtml}</div>
+            <a class="buy-button" href="${product.sampleUrl}" target="_blank" rel="noopener noreferrer">SUZURIで購入</a>
+          </div>
+        </article>
+      `;
+    }
+
+    function createCategorySection(group) {
+      const cards = group.products.map(createProductCard).join("");
+      return `
+        <section class="category-section">
+          <h2 class="category-title">${group.materialTitle}</h2>
+          <div class="product-grid">${cards}</div>
+        </section>
+      `;
+    }
+
+    function showError(message) {
+      const main = document.getElementById("main");
+      main.innerHTML = `
+        <div class="error">
+          <p>${message}</p>
+          <button class="error-retry" onclick="loadProducts()">再読み込み</button>
+        </div>
+      `;
+    }
+
+    async function loadProducts() {
+      const main = document.getElementById("main");
+      main.innerHTML = `
+        <div class="loading">
+          <div class="loading-spinner"></div>
+          <p>商品を読み込み中...</p>
+        </div>
+      `;
+
+      try {
+        const res = await fetch("/api/products");
+        if (!res.ok) throw new Error("商品の取得に失敗しました");
+
+        const data = await res.json();
+
+        if (data.groups && data.groups.length > 0) {
+          main.innerHTML = data.groups.map(createCategorySection).join("");
+        } else {
+          main.innerHTML = '<div class="loading"><p>商品が見つかりませんでした</p></div>';
+        }
+      } catch (err) {
+        showError("商品の読み込みに失敗しました。しばらく経ってからお試しください。");
+        console.error(err);
+      }
+    }
+
+    loadProducts();
+  </script>
+
+</body>
+</html>
