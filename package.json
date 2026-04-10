@@ -2,6 +2,9 @@
   "name": "shop-yukyu-net",
   "version": "0.1.0",
   "private": true,
+  "engines": {
+    "node": ">=18"
+  },
   "scripts": {
     "test": "vitest run",
     "test:watch": "vitest"
